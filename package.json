@@ -1,6 +1,6 @@
 {
   "name": "example-mita-spa-01-js",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "lint:css": "npm run test:css",
     "test": "vitest run",
     "test:vitest": "vitest run",
     "test:ui": "vitest --ui",
@@ -29,6 +30,6 @@
   },
   "dependencies": {
     "marked": "^18.2.1",
-    "mita-dom": "^2.8.0"
+    "mita-dom": "^2.9.0"
   }
 }

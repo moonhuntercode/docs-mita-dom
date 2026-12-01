@@ -1,12 +1,24 @@
 <header id="main-header" class="mita-header-container">
-  <div class="header-contenido">
-    <h1>🌿 mita-dom SPA</h1>
-    <p>Demostración CSS Grid, Routing Avanzado y Signals</p>
-  </div>
-  <div class="header-acciones">
-    <mita-search></mita-search>
-    <button id="btn-tema">🌙 Modo Oscuro</button>
-    <!-- Botón de Menú (Mobile Only) -->
-    <button id="btn-menu-mobile" class="menu-btn-mobile">☰ Menú</button>
-  </div>
+  <section class="header-marca">
+    <a href="/" class="header-logo-link" aria-label="MitaDOM Inicio">
+      <h1>🌿 MitaDOM</h1>
+      <span class="header-version-pill">v2.9.0</span>
+    </a>
+    <p>Web Components Light DOM, Signals, SSR 6 Niveles y 17 Labs</p>
+  </section>
+
+  <nav class="header-nav-rapida" aria-label="Navegación rápida superior">
+    <a href="/" data-header-ruta="/">🏠 Inicio</a>
+    <a href="/tutorial-cero" data-header-ruta="/tutorial-cero">🛠️ Desde 0</a>
+    <a href="/glosario" data-header-ruta="/glosario">🎓 Glosario</a>
+    <a href="/docs" data-header-ruta="/docs">📖 Docs</a>
+    <a href="/laboratorio" data-header-ruta="/laboratorio">🧪 18 Labs</a>
+    <a href="/blog" data-header-ruta="/blog">📰 Blog</a>
+  </nav>
+
+  <menu class="header-acciones">
+    <li><mita-search></mita-search></li>
+    <li><button type="button" id="btn-tema">🌙 Modo Oscuro</button></li>
+    <li><button type="button" id="btn-menu-mobile" class="menu-btn-mobile">☰ Menú</button></li>
+  </menu>
 </header>

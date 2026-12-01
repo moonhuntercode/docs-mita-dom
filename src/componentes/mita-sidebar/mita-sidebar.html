@@ -1,21 +1,37 @@
 <aside id="sidebar" class="sidebar-cerrado">
-  <header class="sidebar-header" style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-borde);">
-    <h3 style="margin: 0; color: var(--color-primario);">Navegación</h3>
-    <!-- Renderizado Condicional: Este botón se mostrará/ocultará vía JS -->
-    <button id="btn-cerrar-sidebar" style="display: none; background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: var(--color-texto);">✕</button>
+  <header class="sidebar-header">
+    <h3 class="sidebar-title">🧭 Navegación</h3>
+    <button type="button" id="btn-cerrar-sidebar" class="sidebar-close-btn" aria-label="Cerrar menú lateral">✕</button>
   </header>
-  <nav aria-label="Navegación principal">
-    <a href="/">🏠 Inicio</a>
-    <a href="/perfil">👤 Perfil</a>
-    <a href="/docs">📖 Documentación</a>
-    <a href="/blog">📰 Blog (Novedades)</a>
-    <a href="/acerca">👤 Acerca de Nosotros</a>
-    <a href="/configuracion">⚙️ Configuración</a>
-    <a href="/admin/logs">🛡️ Dashboard Logs</a>
-    <a href="/estados">🌍 Demo Estados</a>
-    <a href="/laboratorio">🧪 Laboratorio Signals v2.7</a>
-    <a href="/performance">⏱️ Analíticas</a>
-    <a href="/ruta-falsa">🛑 Probar 404</a>
+
+  <nav class="sidebar-nav-root" aria-label="Navegación principal">
+    <section class="sidebar-group" aria-label="Portal principal">
+      <p class="sidebar-group-label">📚 PORTAL PRINCIPAL</p>
+      <ul class="sidebar-link-list">
+        <li><a href="/" class="sidebar-link">🏠 Inicio</a></li>
+        <li><a href="/tutorial-cero" class="sidebar-link">🛠️ Tutorial Desde 0 (CLI + WC)</a></li>
+        <li><a href="/glosario" class="sidebar-link">🎓 Glosario Fácil (Islas &amp; Vite)</a></li>
+        <li><a href="/docs" class="sidebar-link">📖 Documentación</a></li>
+        <li><a href="/referencia" class="sidebar-link">🧭 Referencia API (react.dev)</a></li>
+        <li><a href="/ssr" class="sidebar-link">🌊 SSR 6 Niveles + Express</a></li>
+        <li><a href="/laboratorio" class="sidebar-link">🧪 Laboratorio v2.9 (18 Labs)</a></li>
+        <li><a href="/blog" class="sidebar-link">📰 Blog &amp; Novedades</a></li>
+      </ul>
+    </section>
+
+    <details id="sidebar-group-demos" class="sidebar-demos-accordion" open>
+      <summary class="sidebar-demos-summary">🧩 Demos y Herramientas</summary>
+      <ul class="sidebar-link-list">
+        <li><a href="/estados" class="sidebar-link">🌍 Demo Estados</a></li>
+        <li><a href="/dashboard" class="sidebar-link">📊 Dashboard</a></li>
+        <li><a href="/performance" class="sidebar-link">⏱️ Analíticas</a></li>
+        <li><a href="/admin/logs" class="sidebar-link">🛡️ Dashboard Logs</a></li>
+        <li><a href="/perfil" class="sidebar-link">👤 Perfil</a></li>
+        <li><a href="/configuracion" class="sidebar-link">⚙️ Configuración</a></li>
+        <li><a href="/acerca" class="sidebar-link">ℹ️ Acerca</a></li>
+        <li><a href="/ruta-falsa" class="sidebar-link">🛑 Probar 404</a></li>
+      </ul>
+    </details>
 
     <!-- PORTAL: Navegación Específica de Docs (Se muestra solo en /docs) -->
     <mita-docs-nav></mita-docs-nav>

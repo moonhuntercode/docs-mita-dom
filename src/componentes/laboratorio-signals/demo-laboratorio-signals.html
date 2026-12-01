@@ -2,7 +2,7 @@
   <!-- Barra de contexto ultra-clara de la lección activa -->
   <header class="lab-context-bar" aria-labelledby="lab-active-title">
     <section class="lab-context-copy">
-      <p class="lab-eyebrow" id="lab-active-step">Lección 1 de 17 • Mita-DOM v2.8.0 (2026-11-24)</p>
+      <p class="lab-eyebrow" id="lab-active-step">Lección 1 de 18 • Mita-DOM v2.9.0 (2026-11-30)</p>
       <h1 id="lab-active-title">Compartir Estado entre 3 Componentes</h1>
       <p id="lab-active-goal" class="lab-context-goal"></p>
       <p id="lab-active-try" class="lab-context-try"></p>
@@ -55,6 +55,9 @@
     </button>
     <button type="button" class="lab-outline-btn" data-track-leccion="v28syntax">
       🚀 8. Sintaxis v2.8.0 (sinRastrear + Subpaths)
+    </button>
+    <button type="button" class="lab-outline-btn" data-track-leccion="v29pro">
+      💚 9. v2.9.0 Pro (Vue 3 DX + Suspense + safeNext)
     </button>
   </nav>
 
@@ -335,6 +338,18 @@ cambiarEstrategiaRender('/empleos', 'RESUMABLE');</code></pre>
           <p>Evita bucles infinitos en <code>crearEfecto()</code>, importa solo lo que usas e inspecciona <code>obtenerCicloDeVida()</code>.</p>
           <pre class="cheatsheet-code"><code>import { sinRastrear } from 'mita-dom/signals';
 sinRastrear(() =&gt; auditoria.set(auditoria.get() + 1));</code></pre>
+        </article>
+      </li>
+
+      <li>
+        <article class="cheatsheet-card">
+          <header class="cheatsheet-card-head">
+            <h3><code>vincularModelo()</code> + <code>esperarDatos()</code> + <code>safeNext</code> (v2.9)</h3>
+            <button type="button" class="cheatsheet-try-btn" data-ir-leccion="v29pro">▶ Probar</button>
+          </header>
+          <p>Enlace <code>v-model</code> estilo Vue 3, Suspense <code>&lt;Await&gt;</code> en Light DOM, defensa anti-Open-Redirect y DevTools.</p>
+          <pre class="cheatsheet-code"><code>vincularModelo(nombre, inputEl, { trim: true });
+validarSiguienteRutaSegura('//attacker.example'); // undefined</code></pre>
         </article>
       </li>
     </ul>

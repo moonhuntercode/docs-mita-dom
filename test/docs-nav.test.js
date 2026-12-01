@@ -34,14 +34,51 @@ describe('MitaDocsNav (<mita-docs-nav>) — Buscador, Acordeones y Limpieza v2.7
     expect(visibles.length).toBeGreaterThanOrEqual(1);
     expect(visibles[0].textContent).toContain('v2.7.0');
 
-    // 1b. Verificar Changelog v2.8.0 (2026-11-24) e Informe Técnico v2.8.0 en índice y buscador
+    // 1b. Verificar enlaces de v2.8, v2.9, SSR 6 Niveles y Referencia Estilo react.dev
     expect(nav.querySelector('a[href="/docs/2026-11-24-v2.8.0"]')).not.toBeNull();
     expect(nav.querySelector('a[href="/docs/informe_tecnico_v2.8.0_2026-11-24"]')).not.toBeNull();
-    input.value = 'v2.8.0';
+    expect(nav.querySelector('a[href="/docs/2026-11-29-v2.9.0"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/guia_ssr_hidratacion_tiempo_real_infra_y_vite_6_niveles_2026-11-29"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/guia_maestra_rsc_hidratacion_estrategias_express_y_rutas_protegidas_2026-11-29"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/auditoria_router_ssr_streaming_suspense_y_ecosistema_2026-11-29"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/ref_overview_mitadom"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/ref_signals_y_hooks"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/ref_componentes_ciclo_y_directivas"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/ref_client_server_y_static_apis"]')).not.toBeNull();
+    expect(nav.querySelector('a[href="/docs/ref_rules_lints_devtools_y_legacy"]')).not.toBeNull();
+
+    // 1c. Buscar palabra reservada concreta ("sinRastrear", "mita-client", "Legacy") vía data-keywords
+    input.value = 'sinRastrear';
     input.dispatchEvent(new Event('input', { bubbles: true }));
-    const visiblesV28 = Array.from(nav.querySelectorAll('.docs-accordion-list li')).filter((li) => !li.hidden);
-    expect(visiblesV28.length).toBeGreaterThanOrEqual(2);
-    expect(visiblesV28.some((li) => li.textContent.includes('2026-11-24'))).toBe(true);
+    const visiblesSinRastrear = Array.from(nav.querySelectorAll('.docs-accordion-list li')).filter((li) => !li.hidden);
+    expect(visiblesSinRastrear.length).toBeGreaterThanOrEqual(1);
+    expect(visiblesSinRastrear.some((li) => li.querySelector('a[href="/docs/ref_signals_y_hooks"]'))).toBe(true);
+
+    input.value = 'mita-client';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    const visiblesDirectiva = Array.from(nav.querySelectorAll('.docs-accordion-list li')).filter((li) => !li.hidden);
+    expect(visiblesDirectiva.some((li) => li.querySelector('a[href="/docs/ref_componentes_ciclo_y_directivas"]'))).toBe(true);
+
+    // 1d. Probar chips educativos rápidos ("islas", "vue") + contador de resultados + botón limpiar
+    nav.querySelector('button[data-chip="islas"]').click();
+    expect(nav.querySelector('#docs-nav-count').textContent).toContain('islas');
+    expect(nav.querySelector('#docs-nav-clear').hidden).toBe(false);
+    const visiblesIslas = Array.from(nav.querySelectorAll('.docs-accordion-list li')).filter((li) => !li.hidden);
+    expect(visiblesIslas.some((li) => li.querySelector('a[href="/docs/glosario_educativo_islas_vite_y_performance_2026-11-29"]'))).toBe(true);
+
+    nav.querySelector('button[data-chip="vue"]').click();
+    const visiblesVue = Array.from(nav.querySelectorAll('.docs-accordion-list li')).filter((li) => !li.hidden);
+    expect(visiblesVue.some((li) => li.querySelector('a[href="/docs/guia_vue3_dx_ts_autocompletado_y_alias_vite_2026-11-29"]'))).toBe(true);
+
+    nav.querySelector('#docs-nav-clear').click();
+    expect(input.value).toBe('');
+    expect(nav.querySelector('#docs-nav-clear').hidden).toBe(true);
+
+    input.value = 'v2.9.0';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    const visiblesV29 = Array.from(nav.querySelectorAll('.docs-accordion-list li')).filter((li) => !li.hidden);
+    expect(visiblesV29.length).toBeGreaterThanOrEqual(1);
+    expect(visiblesV29.some((li) => li.textContent.includes('2026-11-29'))).toBe(true);
 
     // 2. Probar estado sin resultados
     input.value = 'documento-inexistente-xyz';

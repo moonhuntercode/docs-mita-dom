@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { iniciarRouter, esperarNavegacionActual } from '../src/router/router.js';
 import { rutaActual } from 'mita-dom';
 import { Logger } from '../src/utils/logger.js';
+import { estadoDocActivo } from '../src/store/docsStore.js';
 
 describe('Advanced Router (Lazy Loading & Guards)', () => {
     let detenerRouter = null;
@@ -73,5 +74,24 @@ describe('Advanced Router (Lazy Loading & Guards)', () => {
         expect(Logger.info).toHaveBeenCalledWith(
             expect.stringContaining('[Router] Lazy Loading Chunk: demo-admin-logs')
         );
+    });
+
+    it('Atajos semánticos /glosario, /referencia y /ssr resuelven su documento y actualizan document.title', async () => {
+        detenerRouter = iniciarRouter();
+
+        rutaActual.set('/glosario');
+        await esperarNavegacionActual();
+        expect(estadoDocActivo.get()).toBe('glosario_educativo_islas_vite_y_performance_2026-11-29');
+        expect(document.title).toContain('Glosario Educativo');
+
+        rutaActual.set('/referencia');
+        await esperarNavegacionActual();
+        expect(estadoDocActivo.get()).toBe('ref_overview_mitadom');
+        expect(document.title).toContain('Referencia API');
+
+        rutaActual.set('/ssr');
+        await esperarNavegacionActual();
+        expect(estadoDocActivo.get()).toBe('guia_ssr_hidratacion_tiempo_real_infra_y_vite_6_niveles_2026-11-29');
+        expect(document.title).toContain('SSR 6 Niveles');
     });
 });

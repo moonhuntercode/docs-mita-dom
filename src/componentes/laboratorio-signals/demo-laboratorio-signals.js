@@ -44,7 +44,13 @@ import {
   crearFuncionServidorEnVivo,
   definirEstrategiaRenderRuta,
   cambiarEstrategiaRender,
-  emitirDiagnosticoAgente
+  emitirDiagnosticoAgente,
+  computado,
+  observar,
+  vincularModelo,
+  esperarDatos,
+  validarSiguienteRutaSegura,
+  crearSnapshotDevtools
 } from 'mita-dom';
 import { MitaElement } from '../../utils/MitaElement.js';
 import { estadoLeccionActiva } from '../../store/labStore.js';
@@ -1037,6 +1043,54 @@ class MiWidget extends MitaElement {
     // => { componente: 'mi-widget', faseActual: 'montado', montado: true, renders: 1, limpiezasPendientes: 1 }
   }
 }`
+      }
+    ]
+  },
+  v29pro: {
+    paso: 'Lección 18 de 18 • Novedades v2.9.0 LIVE en NPM (2026-11-30)',
+    titulo: '💚 v2.9.0 Live: Vue 3 DX (v-model), Suspense (<Await>), safeNext y DevTools',
+    objetivo:
+      'Prueba en vivo las nuevas APIs publicadas en mita-dom@2.9.0: vincularModelo() (v-model), computado() + observar(), esperarDatos() (Suspense con Error Boundary), validarSiguienteRutaSegura() anti-Open-Redirect y crearSnapshotDevtools().',
+    comoProbar:
+      '1) Escribe tu nombre y precio para ver v-model + computado + observar en vivo. 2) Dispara Suspense OK o Error. 3) Prueba bloquear //attacker.example con safeNext y genera un Snapshot DevTools.',
+    tituloPreview: '💚 Demo Viva v2.9.0: Vue 3 DX + Suspense + safeNext + DevTools',
+    archivos: [
+      {
+        nombre: 'vue3-dx-vmodel.js',
+        codigo: `import { crearEstadoLocal } from 'mita-dom/signals';
+import { computado, observar, vincularModelo } from 'mita-dom/vue-dx';
+
+const cliente = crearEstadoLocal('Ana');
+const unidades = crearEstadoLocal(2);
+const totalBs = computado(() => Number(unidades.get() || 0) * 35);
+
+// v-model bidireccional en 1 línea con .trim y .number:
+vincularModelo(cliente, document.querySelector('#v29-cliente'), { trim: true });
+vincularModelo(unidades, document.querySelector('#v29-unidades'), { number: true });
+
+// watch() explícito con (valorNuevo, valorAnterior):
+observar(totalBs, (nuevo, anterior) => {
+  console.log(\`Total cambió de Bs. \${anterior} a Bs. \${nuevo}\`);
+});`
+      },
+      {
+        nombre: 'suspense-y-safenext.js',
+        codigo: `import { esperarDatos } from 'mita-dom/streaming';
+import { validarSiguienteRutaSegura } from 'mita-dom/router';
+import { crearSnapshotDevtools } from 'mita-dom/devtools-panel';
+
+// 1. Suspense <Await> en Light DOM con Error Boundary:
+esperarDatos({
+  promesa: fetch('/api/cursos').then((r) => r.json()),
+  contenedor: document.querySelector('#v29-suspense-slot'),
+  fallback: '<p aria-busy="true">⏳ Cargando...</p>',
+  mostrar: (datos) => \`<p>✅ \${datos.titulo}</p>\`,
+  enError: (err) => \`<p role="alert">❌ \${err.message}</p>\`
+});
+
+// 2. Anti-Open-Redirect en servidor (safeNext):
+validarSiguienteRutaSegura('/account/orders');    // => '/account/orders'
+validarSiguienteRutaSegura('//attacker.example'); // => undefined (bloqueado)`
       }
     ]
   }
@@ -3899,6 +3953,134 @@ export class DemoLaboratorioSignals extends MitaElement {
         () => stage.removeEventListener('click', onClickV28),
         () => contadorRastreado.destroy(),
         () => auditoriaNoRastreada.destroy()
+      );
+      return;
+    }
+
+    if (this.leccionActiva === 'v29pro') {
+      const clienteSignal = crearEstadoLocal('Ana');
+      const unidadesSignal = crearEstadoLocal(2);
+      const totalComputado = computado(() => Number(unidadesSignal.get() || 0) * 35);
+      let cancelarSuspenseActivo = null;
+
+      stage.innerHTML = `
+        <article class="demo-panel">
+          <header class="demo-panel-head">
+            <h3>💚 1. Vue 3 DX: <code>vincularModelo()</code> + <code>computado()</code> + <code>observar()</code></h3>
+            <span class="demo-tag" id="v29-total-badge">Bs. 70</span>
+          </header>
+          <section class="demo-form-inline">
+            <input type="text" id="v29-cliente" class="demo-input" aria-label="Nombre del cliente" />
+            <input type="number" id="v29-unidades" class="demo-input" min="1" max="50" aria-label="Unidades" />
+          </section>
+          <output id="v29-watch-out" class="demo-log-output">Cambia nombre o unidades para disparar observar(nuevo, anterior).</output>
+        </article>
+
+        <article class="demo-panel">
+          <header class="demo-panel-head">
+            <h3>⏳ 2. Suspense Light DOM (<code>esperarDatos()</code>)</h3>
+            <span class="demo-tag">mita-dom/streaming</span>
+          </header>
+          <nav class="demo-btn-group" aria-label="Probar Suspense">
+            <button type="button" id="btn-v29-suspense-ok" class="demo-btn">▶ Cargar Promesa (OK)</button>
+            <button type="button" id="btn-v29-suspense-err" class="demo-btn demo-btn-ghost">💥 Simular Fallo (Error Boundary)</button>
+          </nav>
+          <section id="v29-suspense-slot" class="demo-log-output">Pulsa un botón para probar Suspense &lt;Await&gt;.</section>
+        </article>
+
+        <article class="demo-panel">
+          <header class="demo-panel-head">
+            <h3>🛡️ 3. Anti-Open-Redirect (<code>safeNext</code>) + Snapshot DevTools</h3>
+            <span class="demo-tag">mita-dom@2.9.0</span>
+          </header>
+          <nav class="demo-btn-group" aria-label="Probar seguridad y devtools">
+            <button type="button" class="demo-btn" data-safenext="/account/orders">✅ Probar /account/orders</button>
+            <button type="button" class="demo-btn demo-btn-ghost" data-safenext="//attacker.example">🚫 Probar //attacker.example</button>
+            <button type="button" id="btn-v29-devtools" class="demo-btn demo-btn-ghost">🛠️ Snapshot DevTools</button>
+          </nav>
+          <output id="v29-security-out" class="demo-log-output">Prueba validarSiguienteRutaSegura() o inspecciona DevTools.</output>
+        </article>
+      `;
+
+      const stopModelCliente = vincularModelo(clienteSignal, stage.querySelector('#v29-cliente'), { trim: true });
+      const stopModelUnidades = vincularModelo(unidadesSignal, stage.querySelector('#v29-unidades'), { number: true });
+
+      const stopWatchTotal = observar(
+        totalComputado,
+        (nuevo, anterior) => {
+          const badge = stage.querySelector('#v29-total-badge');
+          const out = stage.querySelector('#v29-watch-out');
+          if (badge) badge.textContent = `Bs. ${nuevo}`;
+          if (out) {
+            out.textContent = `💚 observar(): cliente="${clienteSignal.get()}" | total Bs. ${anterior ?? 0} → Bs. ${nuevo}`;
+          }
+        },
+        { inmediato: true }
+      );
+
+      const stopWatchCliente = observar(clienteSignal, (nuevo, anterior) => {
+        const out = stage.querySelector('#v29-watch-out');
+        if (out) {
+          out.textContent = `💚 v-model: "${anterior}" → "${nuevo}" (Total: Bs. ${totalComputado.get()})`;
+        }
+      });
+
+      const onClickV29 = (e) => {
+        const safeBtn = e.target.closest('button[data-safenext]');
+        if (safeBtn) {
+          const prueba = safeBtn.getAttribute('data-safenext');
+          const validada = validarSiguienteRutaSegura(prueba, '/sign-in');
+          const out = stage.querySelector('#v29-security-out');
+          if (out) {
+            out.textContent = validada
+              ? `✅ safeNext aceptó "${prueba}" → destino seguro: ${validada}`
+              : `🛡️ BLOQUEADO Open Redirect "${prueba}" → resultado: undefined (fallback a /account)`;
+          }
+          return;
+        }
+
+        if (e.target.id === 'btn-v29-suspense-ok') {
+          if (cancelarSuspenseActivo) cancelarSuspenseActivo();
+          const h = esperarDatos({
+            promesa: new Promise((r) => setTimeout(() => r({ curso: 'MitaDOM v2.9.0 Pro', modulos: 30 }), 25)),
+            contenedor: stage.querySelector('#v29-suspense-slot'),
+            fallback: '<p aria-busy="true">⏳ Resolviendo promesa en Light DOM...</p>',
+            mostrar: (d) => `<p>✅ Suspense resuelto: <strong>${escaparHtml(d.curso)}</strong> (${d.modulos} módulos)</p>`
+          });
+          cancelarSuspenseActivo = h.cancelar;
+        } else if (e.target.id === 'btn-v29-suspense-err') {
+          if (cancelarSuspenseActivo) cancelarSuspenseActivo();
+          const h = esperarDatos({
+            promesa: new Promise((_, rej) => setTimeout(() => rej(new Error('503 Base de datos ocupada')), 20)),
+            contenedor: stage.querySelector('#v29-suspense-slot'),
+            fallback: '<p aria-busy="true">⏳ Consultando servidor...</p>',
+            mostrar: () => '',
+            enError: (err) => `<p role="alert">🛡️ Error Boundary atrapó: ${escaparHtml(err.message)}</p>`
+          });
+          cancelarSuspenseActivo = h.cancelar;
+        } else if (e.target.id === 'btn-v29-devtools') {
+          const snap = crearSnapshotDevtools({ hidratacion: { modo: 'HYBRID', version: '2.9.0' } });
+          const out = stage.querySelector('#v29-security-out');
+          if (out) {
+            out.textContent = `🛠️ DevTools Snapshot: modo=${snap.hidratacion.modo} | signalsCompartidos=${snap.signalsCompartidos.length} | ts=${snap.timestamp}`;
+          }
+        }
+      };
+
+      stage.addEventListener('click', onClickV29);
+
+      this._limpiezasPreview.push(
+        stopModelCliente,
+        stopModelUnidades,
+        stopWatchTotal,
+        stopWatchCliente,
+        () => {
+          if (cancelarSuspenseActivo) cancelarSuspenseActivo();
+        },
+        () => stage.removeEventListener('click', onClickV29),
+        () => totalComputado.destruir(),
+        () => clienteSignal.destroy(),
+        () => unidadesSignal.destroy()
       );
     }
   }

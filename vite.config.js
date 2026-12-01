@@ -47,6 +47,10 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             {
+              name: 'docs-ref-api',
+              test: /mita-docs-cache[\\/]docs[\\/]referencia[\\/](REF_|AUTO_API_REFERENCIA)/
+            },
+            {
               name: 'docs-referencia',
               test: /mita-docs-cache[\\/]docs[\\/]referencia/
             },

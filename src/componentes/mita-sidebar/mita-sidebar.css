@@ -1,0 +1,98 @@
+@scope (mita-sidebar) {
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  .sidebar-title {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-primario);
+  }
+
+  .sidebar-close-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 1rem;
+    padding: 0.2rem 0.55rem;
+    cursor: pointer;
+    color: var(--color-texto);
+  }
+
+  .sidebar-nav-root {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .sidebar-group {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .sidebar-group-label {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--color-acento);
+  }
+
+  .sidebar-link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .sidebar-link {
+    display: block;
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .sidebar-link:hover,
+  .sidebar-link:focus-visible {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-primario);
+  }
+
+  .sidebar-link.sidebar-link-activo {
+    background: rgba(0, 230, 118, 0.14);
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+  }
+
+  .sidebar-demos-accordion {
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 0.45rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .sidebar-demos-summary {
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.35rem;
+    color: var(--color-texto);
+    user-select: none;
+  }
+
+  .sidebar-demos-accordion[open] > .sidebar-demos-summary {
+    margin-bottom: 0.45rem;
+  }
+}

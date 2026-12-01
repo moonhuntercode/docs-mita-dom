@@ -1,66 +1,106 @@
-/* mita-header.css */
-.mita-header-container {
-  grid-area: header;
-  background-color: var(--color-superficie);
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  position: sticky;
-  top: 0;
-  z-index: 50; /* Superior al sidebar para móvil */
-  flex-wrap: wrap; /* Permitir envolver en pantallas pequeñas */
-  gap: 1rem;
-}
-
-.header-contenido h1 {
-  margin: 0;
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  color: var(--color-primario);
-}
-
-.header-contenido p {
-  margin: 0;
-  font-size: clamp(0.7rem, 2vw, 0.9rem);
-  color: var(--color-texto-secundario);
-}
-
-.header-acciones {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.kbd-shortcut {
-  background: rgba(0,0,0,0.2);
-  padding: 2px 4px;
-  border-radius: 4px;
-  font-size: 0.8em;
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-/* Modo Claro: Ajuste de kbd */
-.tema-claro .kbd-shortcut {
-  background: rgba(0,0,0,0.1);
-  border-color: rgba(0,0,0,0.2);
-  color: var(--color-texto);
-}
-
-/* Mobile First Adjustments */
-@media (max-width: 768px) {
+@scope (mita-header) {
+  /* Mobile-First (320px+) */
   .mita-header-container {
-    padding: 1rem;
+    grid-area: header;
+    background-color: var(--color-superficie);
+    padding: 0.75rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    border-bottom: 1px solid var(--color-borde);
+    position: sticky;
+    top: 0;
+    z-index: 50;
   }
-  
-  .hide-mobile {
-    display: none !important;
+
+  .header-marca {
+    display: grid;
+    gap: 0.15rem;
   }
-  
-  .header-acciones {
+
+  .header-logo-link {
+    display: inline-flex;
+    align-items: center;
     gap: 0.5rem;
-    width: 100%;
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .header-marca h1 {
+    margin: 0;
+    font-size: clamp(1.15rem, 3vw, 1.55rem);
+    color: var(--color-primario);
+  }
+
+  .header-version-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-primario);
+    color: var(--color-primario);
+    background: rgba(0, 230, 118, 0.08);
+  }
+
+  .header-marca p {
+    margin: 0;
+    font-size: clamp(0.72rem, 2vw, 0.85rem);
+    color: var(--color-texto);
+    opacity: 0.78;
+  }
+
+  .header-nav-rapida {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+  }
+
+  .header-nav-rapida a {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .header-nav-rapida a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--color-borde);
+  }
+
+  .header-nav-rapida a.nav-activo {
+    background: rgba(0, 230, 118, 0.14);
+    border-color: var(--color-primario);
+    color: var(--color-primario);
+  }
+
+  .header-acciones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
     justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  /* Tablet / Desktop (Mobile-First min-width) */
+  @media (min-width: 960px) {
+    .mita-header-container {
+      padding: 0.85rem 1.5rem;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 1rem;
+    }
+
+    .header-nav-rapida {
+      justify-content: center;
+    }
   }
 }

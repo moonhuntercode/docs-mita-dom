@@ -31,7 +31,47 @@
   }
 
   .docs-nav-search-box {
-    display: block;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .docs-nav-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .docs-chip-btn {
+    border: 1px solid var(--color-borde);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-texto);
+    border-radius: 999px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .docs-chip-btn:hover {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: var(--color-primario);
+  }
+
+  .docs-nav-meta {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: var(--text-secondary, #94a3b8);
+  }
+
+  .docs-nav-count {
+    font-weight: 600;
   }
 
   .docs-nav-search-input {

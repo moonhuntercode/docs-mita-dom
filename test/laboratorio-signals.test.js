@@ -281,5 +281,24 @@ describe('Laboratorio Signals v2.7 (<mita-lab-nav> en aside + <demo-laboratorio-
     // Inspector de ciclo de vida + modo debug silencioso
     vista.querySelector('#btn-v28-lifecycle').click();
     expect(vista.querySelector('#v28-lifecycle-out').textContent).toContain('montado=true');
+
+    // 20. Probar Lección 18: v2.9.0 Live (Vue 3 DX v-model + computado/observar + Suspense + safeNext + DevTools)
+    labNav.querySelector('button[data-leccion="v29pro"]').click();
+    await new Promise((r) => setTimeout(r, 25));
+
+    const inUnidades = vista.querySelector('#v29-unidades');
+    inUnidades.value = '4';
+    inUnidades.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(vista.querySelector('#v29-total-badge').textContent).toBe('Bs. 140');
+
+    vista.querySelector('button[data-safenext="//attacker.example"]').click();
+    expect(vista.querySelector('#v29-security-out').textContent).toContain('BLOQUEADO');
+
+    vista.querySelector('#btn-v29-suspense-ok').click();
+    await new Promise((r) => setTimeout(r, 45));
+    expect(vista.querySelector('#v29-suspense-slot').textContent).toContain('Suspense resuelto');
+
+    vista.querySelector('#btn-v29-devtools').click();
+    expect(vista.querySelector('#v29-security-out').textContent).toContain('DevTools Snapshot');
   });
 });

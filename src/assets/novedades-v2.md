@@ -1,7 +1,27 @@
-# 🚀 ¡MitaDOM v2.8.0 (2026-11-24) + Bitácora Combinada por Hora, Versiones y Checklist!
-*Actualizado el 24 de Noviembre de 2026 (Incluye historial consolidado desde v2.2.0 hasta v2.8.0)*
+# 🚀 ¡MitaDOM v2.9.0 LIVE en NPM (2026-11-30 23:25 hrs) + Bitácora por Hora, Seguimiento y Checklist!
+*Actualizado el 30 de Noviembre de 2026 — 23:25 hrs (Incluye historial consolidado desde v2.2.0 hasta v2.9.0)*
 
-Nos enorgullece presentar **MitaDOM `v2.8.0`**, combinando todos los hitos históricos (`v2.2.0` → `v2.6.0` → `v2.7.0` → **`v2.8.0`**) junto con las **copias de estado por hora (*Hourly Snapshots*)**, la **guía de sintaxis completa**, el **Informe Técnico `2026-11-24`** y los **17 Laboratorios Interactivos**.
+Nos enorgullece confirmar que **MitaDOM `v2.9.0`** ya está **publicada y propagada en NPM** (`npm install mita-dom@^2.9.0`) y con **GitHub Release oficial**.
+
+---
+
+## 🕒 Seguimiento en Vivo (`2026-11-30 23:25 hrs`) — Cambios, Mejoras y Errores Resueltos
+
+- **✅ Mejora UI/UX & Contraste WCAG AA:** paleta oscura/clara de alto contraste, botones `.btn-primario`/`.btn-secundario` accesibles (`44px`), portada `v2.9.0` con ruta educativa en 4 pasos y barra de seguimiento en vivo.
+- **✅ Cero Documentos Incompletos (borradores WIP):** reescritos por completo `ECOSISTEMA_VITE.md`, `EJEMPLOS.md`, `ARQUITECTURA.md` y `DATOS_Y_APIS.md` + test automático anti-borradores.
+- **✅ Tutorial Desde 0 (`/tutorial-cero`):** CLI `npx mita` en terminal + Web Components desde 0 + ciclo de vida explícito y legible + checklist de tests automáticos y manuales.
+- **✅ Laboratorio 18 (`v29pro`) Activo:** prueba en vivo `vincularModelo` (`v-model` Vue 3 DX), `computado`/`observar`, `esperarDatos` (`Suspense`), `validarSiguienteRutaSegura` (`safeNext`) y `crearSnapshotDevtools()`.
+- **🛠️ Errores Corregidos Hoy:** agregado script `npm run lint:css`, reparado `bin/mita.js` en `mita-dom` para `v2.9.1`, eliminado `LICENSE.md` vacío y migrado `mita-header.js` de `.value` legacy a `.get()`.
+
+---
+
+## 🧭 Lanzamiento `v2.9.0` (`2026-11-29`)
+
+### ⏱️ Copia `04:55 hrs` (`2026-11-29`) — `v2.9.0` (Data Router Maduro + Streaming SSR + Suspense + Auditoría de Ecosistema)
+- **Data Router Multi-Modo (`mita-dom/router`)**: rutas anidadas (`<mita-outlet>`), `:params`/`*`, `loader` paralelo con `AbortSignal`, `action` + revalidación, `crearFetcher()`, `middlewares`, `registrarBloqueador()`, `restaurarScroll()`, `precargarRuta()`, `ViewTransitions`, `crearStubRutas()` y Cookies/Sesiones firmadas con Web Crypto HMAC-SHA256.
+- **Streaming SSR Real + Suspense (`mita-dom/streaming`)**: `renderizarStreamSSR()` (`ReadableStream<Uint8Array>` out-of-order), `diferirEnStream()`, `esperarDatos()` (`Await`), `crearLimiteSuspense()`, y `crearManejadorPeticionSSR()` 100% Request-Scoped (0 contaminación concurrente) + `crearMiddlewareExpressSSR()` + Resource Routes JSON.
+- **Plataforma SSR Profesional 6 Niveles (`mita-dom/ssr-pro`)**: `detectarDesajusteHidratacion()`, `resolverManifiestoVite()` (`manifest.json` + `modulepreload`/`prefetch`), `crearRespuestaSSE()`/`crearClienteSSE()`, `crearClienteWebSocket()` (backoff + cola), `definirComponenteServidor()` (0 KB JS cliente), Resumability por delegación, `crearCacheLRU()`/`crearCacheISR()` (Redis-ready), `aplicarETagAResponse()` (`304`), `comprimirRespuestaHTTP()` (`gzip`) y `construirRutasDesdeMapaArchivos()` (File-Based Routing).
+- **Documentación Modular SSR + Hidratación (`2026-11-29`)**: nueva sección dedicada **`🌊 SSR, Hidratación, Express y Vite`** en `/docs` agrupando `/docs/guia_ssr_hidratacion_tiempo_real_infra_y_vite_6_niveles_2026-11-29`, `/docs/guia_maestra_rsc_hidratacion_estrategias_express_y_rutas_protegidas_2026-11-29` y `/docs/auditoria_router_ssr_streaming_suspense_y_ecosistema_2026-11-29`.
 
 ---
 

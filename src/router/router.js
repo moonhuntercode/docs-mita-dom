@@ -19,6 +19,40 @@ export async function esperarNavegacionActual() {
  * Controla la inyección dinámica de componentes para soportar Code Splitting.
  */
 
+// Atajos semánticos directos hacia guías clave en /docs
+const ATAJOS_DOCS_DIRECTOS = {
+  '/glosario': {
+    docId: 'glosario_educativo_islas_vite_y_performance_2026-11-29',
+    titulo: 'Glosario Educativo — MitaDOM v2.9.0'
+  },
+  '/tutorial-cero': {
+    docId: 'tutorial_desde_cero_cli_web_components_y_ciclo_de_vida_2026-11-30',
+    titulo: 'Tutorial Desde 0 (CLI + Web Components) — MitaDOM v2.9.0'
+  },
+  '/referencia': {
+    docId: 'ref_overview_mitadom',
+    titulo: 'Referencia API — MitaDOM v2.9.0'
+  },
+  '/ssr': {
+    docId: 'guia_ssr_hidratacion_tiempo_real_infra_y_vite_6_niveles_2026-11-29',
+    titulo: 'SSR 6 Niveles + Express + Vite — MitaDOM v2.9.0'
+  }
+};
+
+const TITULOS_POR_RUTA = {
+  '/': 'Inicio — MitaDOM v2.9.0',
+  '/docs': 'Documentación — MitaDOM v2.9.0',
+  '/laboratorio': 'Laboratorio Interactivo (17 Labs) — MitaDOM v2.9.0',
+  '/blog': 'Blog y Novedades — MitaDOM v2.9.0',
+  '/estados': 'Demo de Estados — MitaDOM v2.9.0',
+  '/dashboard': 'Dashboard — MitaDOM v2.9.0',
+  '/performance': 'Analíticas de Rendimiento — MitaDOM v2.9.0',
+  '/admin/logs': 'Logs de Administración — MitaDOM v2.9.0',
+  '/perfil': 'Perfil — MitaDOM v2.9.0',
+  '/configuracion': 'Configuración — MitaDOM v2.9.0',
+  '/acerca': 'Acerca de MitaDOM — v2.9.0'
+};
+
 // Registro de Rutas Globales (exportado para Health Checker)
 export const registroRutas = [
   { path: '/', tag: 'vista-inicio', isEager: true },
@@ -104,10 +138,12 @@ export function iniciarRouter() {
     Logger.info(`[Router] Intentando renderizar ruta solicitada: ${ruta}...`);
 
     // --- 1. MATCH DE RUTAS Y PARÁMETROS ---
+    const atajoDoc = ATAJOS_DOCS_DIRECTOS[ruta];
     let matchDocs = patternDocs.exec({ pathname: ruta });
     let matchBlog = patternBlog.exec({ pathname: ruta });
     
     let rutaFisica = ruta;
+    if (atajoDoc) rutaFisica = '/docs';
     if (matchDocs) rutaFisica = '/docs';
     if (matchBlog) rutaFisica = '/blog';
     if (ruta === '/docs/') rutaFisica = '/docs'; // Normalización estricta
@@ -195,11 +231,18 @@ export function iniciarRouter() {
 
     // Data Fetching / Loaders: Inyectamos el estado según la ruta dinámica
     if (rutaFisica === '/docs') {
-      if (matchDocs && matchDocs.pathname.groups.id) {
-          estadoDocActivo.set(matchDocs.pathname.groups.id);
+      if (atajoDoc) {
+        estadoDocActivo.set(atajoDoc.docId);
+      } else if (matchDocs && matchDocs.pathname.groups.id) {
+        estadoDocActivo.set(matchDocs.pathname.groups.id);
       } else {
-          estadoDocActivo.set('readme');
+        estadoDocActivo.set('readme');
       }
+    }
+
+    // Título accesible y dinámico por ruta
+    if (typeof document !== 'undefined') {
+      document.title = atajoDoc?.titulo || TITULOS_POR_RUTA[rutaFisica] || 'MitaDOM v2.9.0';
     }
 
     if (rutaFisica === '/blog') {

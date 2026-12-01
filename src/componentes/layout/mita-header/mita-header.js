@@ -1,35 +1,30 @@
+// @ts-check
+import { rutaActual } from 'mita-dom';
 import { MitaElement } from '../../../utils/MitaElement.js';
 import htmlTemplate from './mita-header.html?raw';
 import './mita-header.css';
 
-// Tiendas globales de estado
 import { estadoTemaGlobal } from '../../../store/temaStore.js';
 import { estadoSidebar } from '../../../store/layoutStore.js';
 
 export class MitaHeader extends MitaElement {
-  constructor() {
-    super();
-    // No usamos attachShadow aquí para que herede los estilos globales (botones, utilidades)
-    // Sin embargo, si quisiéramos encapsulamiento total, usaríamos shadow DOM.
-    // Para simplificar la refactorización (que usa clases globales como btn-primario), usaremos Light DOM.
-  }
-
   async render() {
     this.innerHTML = htmlTemplate;
     this.iniciarLogica();
   }
 
   iniciarLogica() {
-    // 1. Lógica del Modo Oscuro/Claro
+    // 1. Modo Oscuro / Claro con Signal `.get()` + limpieza automática
     const $btnTema = this.querySelector('#btn-tema');
     if ($btnTema) {
-      $btnTema.addEventListener('click', () => {
-        const nuevoTema = estadoTemaGlobal.value === 'oscuro' ? 'claro' : 'oscuro';
+      const alClickTema = () => {
+        const nuevoTema = estadoTemaGlobal.get() === 'oscuro' ? 'claro' : 'oscuro';
         estadoTemaGlobal.set(nuevoTema);
-      });
+      };
+      $btnTema.addEventListener('click', alClickTema);
+      this.registrarLimpieza(() => $btnTema.removeEventListener('click', alClickTema));
 
-      // Suscribirse a cambios del estado global para actualizar UI
-      estadoTemaGlobal.suscribir(tema => {
+      this.escucharEstado(estadoTemaGlobal, (tema) => {
         if (tema === 'claro') {
           document.body.classList.add('tema-claro');
           $btnTema.textContent = '🌙 Modo Oscuro';
@@ -40,15 +35,30 @@ export class MitaHeader extends MitaElement {
       });
     }
 
-    // 2. (La lógica del Buscador Global fue movida a mita-search.js)
+    // 2. Resaltado reactivo de ruta activa en la barra superior
+    const enlacesRapidos = Array.from(this.querySelectorAll('.header-nav-rapida a[data-header-ruta]'));
+    this.escucharEstado(rutaActual, (ruta) => {
+      enlacesRapidos.forEach((enlace) => {
+        const base = enlace.getAttribute('data-header-ruta') || '/';
+        const esActiva =
+          base === '/'
+            ? ruta === '/'
+            : ruta === base || ruta.startsWith(`${base}/`);
+        enlace.classList.toggle('nav-activo', esActiva);
+        if (esActiva) enlace.setAttribute('aria-current', 'page');
+        else enlace.removeAttribute('aria-current');
+      });
+    });
 
-    // 3. Lógica del Menú Móvil (Sidebar)
+    // 3. Menú Móvil (Sidebar)
     const $btnMenu = this.querySelector('#btn-menu-mobile');
     if ($btnMenu) {
-      $btnMenu.addEventListener('click', () => {
+      const alClickMenu = () => {
         const estadoActual = estadoSidebar.get();
         estadoSidebar.patch({ abierto: !estadoActual.abierto });
-      });
+      };
+      $btnMenu.addEventListener('click', alClickMenu);
+      this.registrarLimpieza(() => $btnMenu.removeEventListener('click', alClickMenu));
     }
   }
 }

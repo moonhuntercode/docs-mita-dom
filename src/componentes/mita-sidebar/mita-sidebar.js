@@ -1,106 +1,126 @@
 // @ts-check
+import { rutaActual } from 'mita-dom';
 import { MitaElement } from '../../utils/MitaElement.js';
 import html from './mita-sidebar.html?raw';
+import './mita-sidebar.css';
 import { estadoSidebar } from '../../store/layoutStore.js';
 import { estadoConfiguracion } from '../../store/configStore.js';
 
 export class MitaSidebar extends MitaElement {
-    constructor() {
-        super();
+  constructor() {
+    super();
+    this.backdrop = null;
+  }
+
+  async render() {
+    this.innerHTML = html;
+
+    const $sidebar = /** @type {HTMLElement | null} */ (this.querySelector('#sidebar'));
+    const $btnCerrar = /** @type {HTMLElement | null} */ (this.querySelector('#btn-cerrar-sidebar'));
+    const $grupoDemos = /** @type {HTMLDetailsElement | null} */ (this.querySelector('#sidebar-group-demos'));
+    const enlaces = Array.from(this.querySelectorAll('a.sidebar-link'));
+
+    // 1. Patrón Teleport: Crear el Backdrop e inyectarlo en document.body
+    this.backdrop = document.createElement('section');
+    this.backdrop.id = 'vt-backdrop';
+    this.backdrop.className = 'vt-backdrop';
+    this.backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(this.backdrop);
+
+    const cerrarMenu = () => estadoSidebar.patch({ abierto: false });
+    this.backdrop.addEventListener('click', cerrarMenu);
+    if ($btnCerrar) $btnCerrar.addEventListener('click', cerrarMenu);
+
+    // Auto-cerrar en móvil al elegir una ruta (sin interferir con inputs ni accordions)
+    const alClickSidebar = (e) => {
+      const target = /** @type {HTMLElement | null} */ (e.target);
+      if (target?.closest('input') || target?.closest('summary') || target?.closest('button[data-chip]')) {
+        return;
+      }
+      if (target?.closest('a') || target?.closest('button')) {
+        if (window.innerWidth < 715) {
+          estadoSidebar.patch({ abierto: false });
+        }
+      }
+    };
+    $sidebar?.addEventListener('click', alClickSidebar);
+
+    // 2. Reactividad al Layout Store
+    this.escucharEstado(estadoSidebar, ({ abierto }) => {
+      if ($btnCerrar) {
+        const esMobile = window.innerWidth < 715;
+        $btnCerrar.style.display = abierto && esMobile ? 'inline-flex' : 'none';
+      }
+      if ($sidebar) {
+        $sidebar.classList.toggle('sidebar-cerrado', !abierto);
+        this.aplicarTransform($sidebar, abierto);
+      }
+      if (this.backdrop) {
+        this.backdrop.classList.toggle('open', abierto);
+      }
+    });
+
+    // 3. Reactividad a la Configuración (Izquierda / Derecha)
+    this.escucharEstado(estadoConfiguracion, (config) => {
+      if (!$sidebar) return;
+      const abierto = estadoSidebar.get().abierto;
+      if (config.posicionMenu === 'right') {
+        $sidebar.style.left = 'auto';
+        $sidebar.style.right = '0';
+      } else {
+        $sidebar.style.left = '0';
+        $sidebar.style.right = 'auto';
+      }
+      this.aplicarTransform($sidebar, abierto);
+    });
+
+    // 4. Resaltado automático de ruta activa + colapso contextual en /docs y /laboratorio
+    this.escucharEstado(rutaActual, (ruta) => {
+      enlaces.forEach((link) => {
+        const href = link.getAttribute('href') || '/';
+        const esActiva =
+          href === '/'
+            ? ruta === '/'
+            : ruta === href || ruta.startsWith(`${href}/`);
+        link.classList.toggle('sidebar-link-activo', esActiva);
+        if (esActiva) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+
+      if ($grupoDemos) {
+        const enPortalProfundo =
+          ruta.startsWith('/docs') ||
+          ruta.startsWith('/laboratorio') ||
+          ruta === '/glosario' ||
+          ruta === '/tutorial-cero' ||
+          ruta === '/referencia' ||
+          ruta === '/ssr';
+        if (enPortalProfundo) $grupoDemos.removeAttribute('open');
+        else $grupoDemos.setAttribute('open', '');
+      }
+    });
+
+    this.registrarLimpieza(() => {
+      $sidebar?.removeEventListener('click', alClickSidebar);
+      if ($btnCerrar) $btnCerrar.removeEventListener('click', cerrarMenu);
+      if (this.backdrop) {
+        this.backdrop.removeEventListener('click', cerrarMenu);
+        if (this.backdrop.parentNode) this.backdrop.parentNode.removeChild(this.backdrop);
         this.backdrop = null;
+      }
+    });
+  }
+
+  aplicarTransform($sidebar, abierto) {
+    const config = estadoConfiguracion.get();
+    if (config.posicionMenu === 'right') {
+      $sidebar.style.transform = !abierto ? 'translate(100%)' : 'translate(0)';
+    } else {
+      $sidebar.style.transform = !abierto ? 'translate(-100%)' : 'translate(0)';
     }
-
-    async render() {
-        this.innerHTML = html;
-        
-        const $sidebar = this.querySelector('#sidebar');
-        const $btnCerrar = this.querySelector('#btn-cerrar-sidebar');
-
-        // 1. Patrón Teleport: Crear el Backdrop pero inyectarlo en el Body,
-        // fuera del contexto de este componente.
-        this.backdrop = document.createElement('div');
-        this.backdrop.id = 'vt-backdrop';
-        this.backdrop.className = 'vt-backdrop';
-        document.body.appendChild(this.backdrop); // Teleport!
-
-        // Eventos de cierre
-        this.backdrop.addEventListener('click', () => {
-            estadoSidebar.patch({ abierto: false });
-        });
-
-        if ($btnCerrar) {
-            $btnCerrar.addEventListener('click', () => {
-                estadoSidebar.patch({ abierto: false });
-            });
-        }
-
-        // Delegación de eventos para auto-cerrar en mobile (sin cerrar al escribir en buscador o abrir acordeones)
-        $sidebar.addEventListener('click', (e) => {
-            if (e.target.closest('input') || e.target.closest('summary')) {
-                return;
-            }
-            if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('a') || e.target.closest('button')) {
-                if (window.innerWidth < 715) {
-                    estadoSidebar.patch({ abierto: false });
-                }
-            }
-        });
-
-        // 2. Reactividad al Layout Store
-        this.suscripcionSidebar = (estado) => {
-            const { abierto } = estado;
-            
-            // Renderizado Condicional del botón cerrar (sólo en móviles y si está abierto)
-            if ($btnCerrar) {
-                const esMobile = window.innerWidth < 715;
-                $btnCerrar.style.display = (abierto && esMobile) ? 'block' : 'none';
-            }
-
-            if (abierto) {
-                $sidebar.classList.remove('sidebar-cerrado');
-                this.backdrop.classList.add('open');
-            } else {
-                $sidebar.classList.add('sidebar-cerrado');
-                this.backdrop.classList.remove('open');
-            }
-            this.aplicarTransform($sidebar, abierto);
-        };
-        estadoSidebar.suscribir(this.suscripcionSidebar);
-
-        // 3. Reactividad a la Configuración (Derecha/Izquierda)
-        this.suscripcionConfig = (config) => {
-            const abierto = estadoSidebar.get().abierto;
-            if (config.posicionMenu === 'right') {
-                $sidebar.style.left = 'auto';
-                $sidebar.style.right = '0';
-            } else {
-                $sidebar.style.left = '0';
-                $sidebar.style.right = 'auto';
-            }
-            this.aplicarTransform($sidebar, abierto);
-        };
-        estadoConfiguracion.suscribir(this.suscripcionConfig);
-    }
-
-    aplicarTransform($sidebar, abierto) {
-        const config = estadoConfiguracion.get();
-        if (config.posicionMenu === 'right') {
-            $sidebar.style.transform = !abierto ? 'translate(100%)' : 'translate(0)';
-        } else {
-            $sidebar.style.transform = !abierto ? 'translate(-100%)' : 'translate(0)';
-        }
-    }
-
-    disconnectedCallback() {
-        // Limpieza para evitar memory leaks (Componente Unmount)
-        if (this.suscripcionSidebar) estadoSidebar.desuscribir(this.suscripcionSidebar);
-        if (this.suscripcionConfig) estadoConfiguracion.desuscribir(this.suscripcionConfig);
-        
-        // Limpiar el teleport
-        if (this.backdrop && this.backdrop.parentNode) {
-            this.backdrop.parentNode.removeChild(this.backdrop);
-        }
-    }
+  }
 }
 
-customElements.define('mita-sidebar', MitaSidebar);
+if (!customElements.get('mita-sidebar')) {
+  customElements.define('mita-sidebar', MitaSidebar);
+}

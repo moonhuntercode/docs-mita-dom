@@ -5,58 +5,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MitaDOM - App ++Avanzada</title>
+  <title>MitaDOM v2.9.0 — Documentación Educativa, Glosario y 18 Laboratorios</title>
 </head>
 
 <body class="tema-oscuro">
-  <!-- Layout estructurado para grid-template-areas -->
-
-  <!-- Layout estructurado para grid-template-areas -->
   <mita-header></mita-header>
 
-  <!-- SIDEBAR GLOBAL (Componente con Teleport y Conditional Render) -->
   <mita-sidebar></mita-sidebar>
 
   <main id="app-container" aria-live="polite">
-    <!-- Vista Inicio -->
-    <div id="vista-inicio" class="vista">
-      <section class="ejemplos-seccion" aria-labelledby="cta-lab-v27" style="grid-column: 1 / -1; margin-bottom: 1rem; padding: 1.25rem; border-radius: 12px; border: 1px solid var(--color-borde); background: rgba(99, 102, 241, 0.08);">
-        <h2 id="cta-lab-v27" style="margin-top: 0;">🧪 Nuevo Laboratorio Gráfico Mita-DOM v2.7 (Editor + Demo en Vivo)</h2>
-        <p style="margin: 0.4rem 0 1rem 0; opacity: 0.9;">
-          Observa visualmente cómo se comunican 3 Web Components por estado compartido, cómo crear componentes 100% re-usables y la comparativa Antes vs Después.
-        </p>
-        <nav aria-label="Accesos rápidos v2.7" style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-          <a href="/laboratorio" class="btn-primario" style="text-decoration: none;">🚀 Abrir Laboratorio Gráfico (/laboratorio)</a>
-          <a href="/docs/guia_reusabilidad_y_comunicacion_2026-11-22" class="btn-secundario" style="text-decoration: none;">🧩 Guía Comunicación y Re-usabilidad</a>
-          <a href="/docs/2026-11-22-v2.7.0" class="btn-secundario" style="text-decoration: none;">📝 Changelog v2.7.0 con Ejemplos</a>
+    <section id="vista-inicio" class="vista">
+      <article class="hero-v29" aria-labelledby="cta-hero-v29">
+        <header class="hero-v29-head">
+          <p class="hero-v29-badge">🚀 MitaDOM v2.9.0 LIVE en NPM • 2026-11-30 • 0 Dependencias</p>
+          <h2 id="cta-hero-v29">Aprende Web Components Nativos sin Tecnicismos y Practica en 18 Laboratorios</h2>
+          <p class="hero-v29-copy">
+            Light DOM semántico + Signals granulares + Vue 3 DX (<code>vincularModelo</code>) + Data Router + Streaming SSR en 6 niveles + Islas (<code>mita-client</code>) + CLI <code>npx mita</code>.
+          </p>
+        </header>
+
+        <nav class="hero-v29-actions" aria-label="Accesos rápidos MitaDOM v2.9.0">
+          <a href="/tutorial-cero" class="btn-primario">🛠️ Empezar Desde 0 (CLI + Web Components)</a>
+          <a href="/glosario" class="btn-secundario">🎓 Glosario Fácil (Islas, Vite, Performance)</a>
+          <a href="/laboratorio" class="btn-secundario">🧪 Abrir 18 Laboratorios Vivos</a>
+          <a href="/referencia" class="btn-secundario">📖 Referencia API (Estilo react.dev)</a>
         </nav>
-      </section>
 
-      <section class="tarjetas-grid">
+        <nav class="hero-steps-grid" aria-label="Ruta educativa recomendada en 4 pasos">
+          <a href="/glosario" class="hero-step-card">
+            <strong>Paso 1 • Sin Tecnicismos</strong>
+            <span>Entiende qué son las Islas, Vite, Signals y Performance en español simple.</span>
+          </a>
+          <a href="/tutorial-cero" class="hero-step-card">
+            <strong>Paso 2 • CLI + Desde 0</strong>
+            <span>Usa npx mita en tu terminal y domina los 8 pasos del ciclo de vida con código legible.</span>
+          </a>
+          <a href="/laboratorio" class="hero-step-card">
+            <strong>Paso 3 • 18 Labs Vivos</strong>
+            <span>Edita código a la izquierda y prueba resultados reales a la derecha (incluye v2.9.0).</span>
+          </a>
+          <a href="/ssr" class="hero-step-card">
+            <strong>Paso 4 • SSR + Producción</strong>
+            <span>Express 5, Node 24, Vite Manifest, Rutas Protegidas 3 Capas, ISR y ETags.</span>
+          </a>
+        </nav>
+
+        <footer class="hero-tracker-bar" aria-label="Seguimiento vivo de la versión v2.9.0">
+          <span><strong>📦 NPM:</strong> mita-dom@2.9.0 LIVE</span>
+          <span><strong>🕒 Actualizado:</strong> 2026-11-30 23:25 hrs</span>
+          <span><strong>🧪 Tests Automáticos:</strong> 93 Core + 40+ SPA</span>
+          <span><strong>📄 Docs:</strong> 0 Work in Progress • 152 APIs indexadas</span>
+        </footer>
+      </article>
+
+      <section class="tarjetas-grid" aria-label="Tarjetas interactivas de demostración">
         <demo-tarjeta></demo-tarjeta>
         <demo-tarjeta></demo-tarjeta>
-
       </section>
+
       <section class="formulario-seccion">
         <h2>Ingresa tus datos</h2>
         <demo-formulario></demo-formulario>
       </section>
 
-      <section class="ejemplos-seccion" style="grid-column: 1 / -1; margin-top: 1rem;">
+      <section class="ejemplos-seccion">
         <h2>Patrones UI Avanzados</h2>
         <demo-shopping-list></demo-shopping-list>
       </section>
-    </div>
+    </section>
   </main>
 
   <footer>
-    <p>Desarrollado con 💚 usando Vanilla JS, MitaDOM y CSS Grid Nativo.</p>
+    <p>Desarrollado con 💚 usando Vanilla JS, MitaDOM v2.9.0 y CSS Grid Nativo.</p>
   </footer>
 
-  <!-- WIDGET DE RENDIMIENTO (Profiler) -->
   <mita-profiler></mita-profiler>
-
-  <!-- MODAL DE BÚSQUEDA GLOBAL -->
 
   <script type="module" src="/src/main.js"></script>
 </body>
